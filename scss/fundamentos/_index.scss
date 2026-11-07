@@ -1,0 +1,5 @@
+// Fundamentos: CSS fuera de capa (fuentes y tokens). Orden: letra → identidad → retícula → tokens.
+@forward 'letra';
+@forward 'identidad';
+@forward 'reticula';
+@forward 'tokens';

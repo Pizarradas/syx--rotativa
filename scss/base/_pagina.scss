@@ -1,0 +1,50 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// BASE · PÁGINA — documento de prensa: letra, enlaces, listas y salto al contenido.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'syx-design-system/scss/abstracts/mixins/mixins' as syx;
+
+@layer syx.app {
+  /* syx-reuse-file: la página se coloca con layout-grid; estos bloques solo reparten espacio dentro */
+
+  /* syx-reuse: checked layout-grid (sin estilo de texto) — base tipográfica del documento de prensa */
+  .rotativa-pagina {
+    font-family: var(--rotativa-familia);
+    font-size: var(--rotativa-t-0);
+    line-height: var(--rotativa-ih-texto);
+    color: var(--rotativa-tinta);
+    background: var(--rotativa-papel);
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+
+    // :where() deja la especificidad a 0: cualquier clase del proyecto manda sobre esto
+    :where(li) { margin-block-end: 0; }
+
+    :where(a:not([class*="atom-"])) {
+      color: inherit;
+      font-weight: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: var(--rotativa-filete-fino);
+        text-underline-offset: 0.18em;
+      }
+      &:focus-visible { @include syx.focus-ring(var(--semantic-focus-ring-color)); }   // sin el fallback CanvasText del mixin
+    }
+  }
+
+  /* syx-reuse: checked atom-link (subrayado permanente) — salto al contenido, visible solo al foco */
+  .rotativa-salto {
+    @include syx.absolute($top: calc(-1 * var(--rotativa-seccion)), $left: var(--rotativa-padding));
+    padding: var(--rotativa-inner) var(--rotativa-padding);
+    background: var(--rotativa-tinta);
+    color: var(--rotativa-papel);
+    z-index: 10;
+
+    &:focus { inset-block-start: var(--rotativa-inner); }
+  }
+
+  /* syx-reuse: checked atom-table__container (desplaza la tabla, no limita la pista) — la pista no puede crecer con su contenido */
+  .rotativa-desborde { min-inline-size: 0; overflow: hidden; }
+}

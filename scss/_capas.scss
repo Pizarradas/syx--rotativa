@@ -1,0 +1,5 @@
+// El orden de capas de SYX. Va en su propio módulo y se usa el primero: Sass exige que los
+// @use vayan antes que cualquier regla, y el CSS de cada módulo sale en el orden de los @use,
+// así que esta línea queda la primera del CSS compilado (si no, syx.app se declararía antes
+// que las capas de SYX y perdería contra ellas).
+@layer syx.reset, syx.base, syx.tokens, syx.atoms, syx.molecules, syx.organisms, syx.app, syx.utilities;

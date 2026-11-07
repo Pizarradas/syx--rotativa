@@ -1,0 +1,22 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// AJUSTES · MIXINS DEL PROYECTO. No emite CSS por sí solo.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'sass:map';
+@use 'sass:string';
+@use 'paleta' as p;
+
+// Vuelca un mapa rol → tinta como tokens de SYX: --rol: <oklch>
+@mixin roles($mapa) {
+  @each $rol, $tinta in $mapa {
+    --#{$rol}: #{string.unquote(map.get(p.$tintas, $tinta))};
+  }
+}
+
+// Modo oscuro en la raíz, con los dos selectores que usa SYX (sistema y botón).
+// El darkmode() de SYX anida con «&» y no sirve sobre :root: este lo emite a nivel raíz.
+@mixin raiz-oscura {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) { @content; }
+  }
+  :root[data-theme='dark'] { @content; }
+}

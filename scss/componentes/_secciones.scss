@@ -1,0 +1,35 @@
+// COMPONENTE · SECCIONES — navegación principal; en móvil se desplaza en horizontal.
+@use 'syx-design-system/scss/abstracts/mixins/mixins' as syx;
+
+@layer syx.app {
+  /* syx-reuse: checked mol-tabs (cambia paneles), mol-menu (desplegable) — enlaces de sección con desplazamiento horizontal en móvil */
+  .rotativa-secciones {
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-block-start: var(--rotativa-filete-fino) solid var(--rotativa-filete-fuerte);
+
+    &__lista {
+      display: flex;
+      gap: var(--rotativa-padding);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      white-space: nowrap;
+
+      @include syx.breakpoint(laptop) { justify-content: center; gap: var(--rotativa-seccion); }
+    }
+
+    &__enlace {
+      display: inline-block;
+      padding-block: var(--rotativa-v-inner);
+      min-block-size: 1.5rem;                       // objetivo de 24 px (C7)
+      font-size: var(--rotativa-t-m1);
+      font-weight: var(--rotativa-peso-fuerte);
+
+      &[aria-current="page"] {
+        color: var(--rotativa-acento-texto);
+        box-shadow: inset 0 calc(-1 * var(--rotativa-filete-grueso)) 0 var(--rotativa-acento);
+      }
+    }
+  }
+}

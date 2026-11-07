@@ -1,0 +1,14 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// FUNDAMENTOS · RETÍCULA — layout-grid de SYX en continuo (ley L3).
+// SYX cambia gutter y margen por escalones (0 · 48 · 64 · 80 · 90 em); aquí los cinco
+// escalones valen la misma función clamp(), así que ninguna pista encoge al crecer la ventana.
+// ─────────────────────────────────────────────────────────────────────────────
+@use '../ajustes' as *;
+
+:root {
+  @for $i from 1 through 5 {
+    --layout-gap-#{$i}: #{fluido-par($gutter, $vp-cadena)};
+    --layout-pad-#{$i}: #{fluido-par($margen, $vp-cadena)};
+  }
+  --layout-max-width: #{$ancho-max};
+}

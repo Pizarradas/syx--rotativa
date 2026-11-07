@@ -1,0 +1,90 @@
+// COMPONENTE · PIEZA — la unidad de la portada: antetítulo, titular, entradilla, firma, imagen.
+// Variantes: --principal (apertura), --secundaria, --breve, --opinion, --lateral.
+@use 'syx-design-system/scss/abstracts/mixins/mixins' as syx;
+
+@layer syx.app {
+  /* syx-reuse: checked mol-card (caja con relleno y fondo), mol-feature-card (icono + CTA) — la pieza de prensa no tiene caja: filete superior, antetítulo, titular, entradilla y firma */
+  .rotativa-pieza {
+    @include syx.relative();
+    display: grid;
+    align-content: start;
+    gap: var(--rotativa-v-inner);
+    padding-block-start: var(--rotativa-v-padding);
+    border-block-start: var(--rotativa-filete-fino) solid var(--rotativa-filete);
+
+    &__media { margin: 0; }
+    &__img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: var(--rotativa-proporcion-foto);
+      object-fit: cover;
+      background: var(--rotativa-papel-2);
+    }
+    &__pie { font-size: var(--rotativa-t-m2); color: var(--rotativa-tinta-2); padding-block-start: var(--rotativa-v-micro); }
+
+    &__antetitulo {
+      margin: 0;
+      font-size: var(--rotativa-t-m1);
+      font-weight: var(--rotativa-peso-fuerte);
+      color: var(--rotativa-acento-texto);
+    }
+
+    &__titulo {
+      margin: 0;
+      font-size: var(--rotativa-t-pieza);
+      line-height: var(--rotativa-ih-pieza);
+      font-weight: var(--rotativa-peso-titular);
+      letter-spacing: var(--rotativa-tracking-titular);
+      text-wrap: balance;
+
+      // toda la pieza es clicable desde el titular, sin anidar enlaces
+      a::after { content: ""; @include syx.absolute(0, 0, 0, 0); }
+    }
+
+    &__entradilla { margin: 0; color: var(--rotativa-tinta-2); max-inline-size: var(--rotativa-medida-entradilla); text-wrap: pretty; }
+    &__firma {
+      margin: 0;
+      font-size: var(--rotativa-t-m2);
+      color: var(--rotativa-tinta-2);
+      b { color: var(--rotativa-tinta); font-weight: var(--rotativa-peso-fuerte); }
+    }
+
+    // ── variantes
+    &--principal {
+      border-block-start: 0;
+      padding-block-start: 0;
+      .rotativa-pieza__media { padding-block-start: var(--rotativa-v-inner); }
+      .rotativa-pieza__titulo { font-size: var(--rotativa-t-portada); line-height: var(--rotativa-ih-titular); }
+      .rotativa-pieza__entradilla { font-size: var(--rotativa-t-1); max-inline-size: var(--rotativa-medida-escaneo); }
+    }
+    &--secundaria .rotativa-pieza__titulo { font-size: var(--rotativa-t-2); }
+    &--breve .rotativa-pieza__titulo { font-size: var(--rotativa-t-1); }
+
+    &--opinion {
+      grid-template-columns: 1fr auto;
+      column-gap: var(--rotativa-padding);
+      > * { grid-column: 1; }
+      .rotativa-pieza__antetitulo { color: var(--rotativa-opinion); }
+      .rotativa-pieza__titulo { font-weight: var(--rotativa-peso-medio); font-size: var(--rotativa-t-2); letter-spacing: 0; }
+      .rotativa-pieza__retrato {
+        block-size: auto;
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        inline-size: 4rem;
+        aspect-ratio: var(--rotativa-proporcion-retrato);
+        border-radius: var(--semantic-border-radius-circle);
+      }
+    }
+
+    // imagen a la derecha cuando hay sitio (estructura); en el DOM sigue antes que el texto
+    &--lateral {
+      @include syx.breakpoint(laptop) {
+        grid-template-columns: 1fr 40%;
+        column-gap: var(--rotativa-padding);
+        > * { grid-column: 1; }
+        .rotativa-pieza__media { grid-column: 2; grid-row: 1 / span 4; }
+      }
+    }
+  }
+}

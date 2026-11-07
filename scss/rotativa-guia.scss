@@ -1,0 +1,6 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// ROTATIVA · hoja del libro de identidad (identidad.html). Se carga después de rotativa.css
+// y solo añade sus piezas. Compila a css/rotativa-guia.css.
+// ═════════════════════════════════════════════════════════════════════════════
+@use 'capas';
+@use 'guia/guia';

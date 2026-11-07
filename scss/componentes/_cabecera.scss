@@ -1,0 +1,44 @@
+// COMPONENTE · CABECERA — tres pisos: servicio, logotipo y secciones.
+@use 'syx-design-system/scss/abstracts/mixins/mixins' as syx;
+
+@layer syx.app {
+  /* syx-reuse: checked org-site-header (barra de app con burger) — un diario necesita cabecera de tres pisos: servicio, logotipo, secciones */
+  .rotativa-cabecera {
+    border-block-end: var(--rotativa-filete-grueso) solid var(--rotativa-filete-fuerte);
+    background: var(--rotativa-papel);
+
+    &__servicio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--rotativa-inner);
+      padding-block: var(--rotativa-v-inner);
+      font-size: var(--rotativa-t-m1);
+      color: var(--rotativa-tinta-2);
+      border-block-end: var(--rotativa-filete-fino) solid var(--rotativa-filete);
+    }
+
+    &__fecha {
+      display: none;
+      @include syx.breakpoint(phablet) { display: block; }   // estructura: la fecha aparece cuando cabe
+    }
+
+    &__acciones { display: flex; align-items: center; gap: var(--rotativa-inner); margin-inline-start: auto; }
+
+    &__marca {
+      display: flex;
+      justify-content: center;
+      padding-block: var(--rotativa-v-padding) var(--rotativa-v-inner);
+    }
+
+    &__lema {
+      text-align: center;
+      font-size: var(--rotativa-t-m2);
+      letter-spacing: var(--rotativa-tracking-versal);
+      text-transform: uppercase;
+      color: var(--rotativa-tinta-2);
+      padding-block-end: var(--rotativa-v-inner);
+      margin: 0;
+    }
+  }
+}

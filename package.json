@@ -1,0 +1,20 @@
+{
+  "name": "rotativa",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Rotativa — periódico digital generalista sobre SYX con la tipografía Galerada",
+  "syx": { "theme": "example-01" },
+  "dependencies": {
+    "syx-design-system": "github:Pizarradas/syx"
+  },
+  "scripts": {
+    "css": "sass --load-path=node_modules --no-source-map --style=expanded scss/rotativa.scss:css/rotativa.css scss/rotativa-guia.scss:css/rotativa-guia.css",
+    "css:vigilar": "npm run css -- --watch",
+    "paginas": "python3 herramientas/construir.py",
+    "build": "npm run css && npm run paginas",
+    "scan": "syx-scan index.html articulo.html identidad.html scss js --tema example-01 --fallar-si-media"
+  },
+  "devDependencies": {
+    "sass": "^1.103.0"
+  }
+}

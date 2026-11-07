@@ -1,0 +1,22 @@
+// ═════════════════════════════════════════════════════════════════════════════
+// ROTATIVA · hoja del periódico (portada y artículo)
+// Consumidor de SYX 5.1 (tema base example-01, css/syx.css). Compila a css/rotativa.css.
+//
+//   ajustes/      datos, funciones, paleta y mixins ............. no emite CSS
+//   fundamentos/  @font-face y tokens en :root .................. fuera de capa (ganan a SYX)
+//   base/         documento de prensa ........................... @layer syx.app
+//   componentes/  un bloque rotativa-* por archivo .............. @layer syx.app
+//
+// Contrato (CONSUMING.md): de SYX solo se importan los mixins; nunca se repinta una clase de
+// SYX; los componentes leen --rotativa-*, que leen --semantic-*/--layout-*.
+// ═════════════════════════════════════════════════════════════════════════════
+
+// 1 · El orden de capas de SYX, repetido para que valga aunque esta hoja cargue antes
+@use 'capas';
+
+// 2 · Fuera de capa: letra e identidad
+@use 'fundamentos';
+
+// 3 · syx.app
+@use 'base/pagina';
+@use 'componentes';

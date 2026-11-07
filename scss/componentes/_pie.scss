@@ -1,0 +1,25 @@
+// COMPONENTE · PIE — en tinta invertida; las listas dan objetivos de 24 px.
+
+@layer syx.app {
+  /* syx-reuse: checked org-app-shell (estructura de aplicación) — pie de diario con secciones, legales y créditos */
+  .rotativa-pie {
+    margin-block-start: var(--rotativa-seccion);
+    padding-block: var(--rotativa-seccion) var(--rotativa-v-padding);
+    background: var(--semantic-color-bg-inverse);
+    color: var(--semantic-color-text-inverse);
+
+    :where(p, h2) { color: inherit; }
+    .rotativa-marca { color: var(--semantic-color-text-inverse); }
+
+    &__titulo { margin: 0 0 var(--rotativa-v-inner); font-size: var(--rotativa-t-m2); letter-spacing: var(--rotativa-tracking-versal); text-transform: uppercase; }
+    &__lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      font-size: var(--rotativa-t-m1);
+      a { display: flex; align-items: center; min-block-size: 1.5rem; }   // objetivo de 24 px (C7)
+    }
+    &__legal { font-size: var(--rotativa-t-m2); padding-block-start: var(--rotativa-v-padding); margin: 0; border-block-start: var(--rotativa-filete-fino) solid currentColor; }
+  }
+}

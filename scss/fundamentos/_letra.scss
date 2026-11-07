@@ -1,0 +1,26 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// FUNDAMENTOS · LETRA — Galerada v0.5 variable (wght 400–800, opsz 8–16) y su respaldo.
+// Fuera de capa: @font-face no se pone en @layer.
+// ─────────────────────────────────────────────────────────────────────────────
+@use '../ajustes' as *;
+
+@font-face {
+  font-family: "Galerada";
+  src: url("../fonts/galerada.woff2") format("woff2-variations"), url("../fonts/galerada.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: $caja-asc;        // mismo line box en todas las plataformas
+  descent-override: $caja-desc;
+  line-gap-override: 0%;
+}
+
+// Ocupa lo mismo que Galerada mientras carga (CLS ≈ 0)
+@font-face {
+  font-family: "Galerada Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: $respaldo-ajuste;
+  ascent-override: $respaldo-asc;
+  descent-override: $respaldo-desc;
+  line-gap-override: 0%;
+}

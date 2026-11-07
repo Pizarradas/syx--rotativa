@@ -1,0 +1,17 @@
+// COMPONENTE · BOLETÍN — caja de suscripción (usa mol-form-field y atom-btn dentro).
+
+@layer syx.app {
+  /* syx-reuse: checked mol-card (fondo y sombra), mol-form-field (se usa dentro) — caja de suscripción en papel 2 con filete de acento */
+  .rotativa-boletin {
+    display: grid;
+    align-content: start;
+    gap: var(--rotativa-v-padding);
+    padding: var(--rotativa-v-padding) var(--rotativa-padding);
+    background: var(--rotativa-papel-2);
+    border-block-start: var(--rotativa-filete-grueso) solid var(--rotativa-acento);
+
+    &__titulo { margin: 0; font-size: var(--rotativa-t-2); font-weight: var(--rotativa-peso-titular); line-height: var(--rotativa-ih-pieza); }
+    &__texto { margin: 0; color: var(--rotativa-tinta-2); font-size: var(--rotativa-t-m1); }
+    &__form { display: grid; gap: var(--rotativa-v-inner); }
+  }
+}

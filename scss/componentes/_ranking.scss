@@ -1,0 +1,35 @@
+// COMPONENTE · RANKING — «Lo más leído», numeral grande en bermellón.
+
+@layer syx.app {
+  /* syx-reuse: checked atom-list--ordered (numerales pequeños) — ranking con numeral de cuerpo grande en bermellón */
+  .rotativa-ranking {
+    counter-reset: rotativa-r;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+
+    &__item {
+      counter-increment: rotativa-r;
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      align-items: baseline;
+      gap: var(--rotativa-v-inner);
+      padding-block: var(--rotativa-v-inner);
+      border-block-start: var(--rotativa-filete-fino) solid var(--rotativa-filete);
+      font-weight: var(--rotativa-peso-fuerte);
+      line-height: var(--rotativa-ih-pieza);
+
+      a { display: block; min-block-size: 1.5rem; }
+
+      &::before {
+        content: counter(rotativa-r);
+        font-size: var(--rotativa-t-bloque);
+        line-height: 1;
+        font-weight: var(--rotativa-peso-titular);
+        color: var(--rotativa-acento);
+        font-variant-numeric: lining-nums;
+      }
+    }
+  }
+}

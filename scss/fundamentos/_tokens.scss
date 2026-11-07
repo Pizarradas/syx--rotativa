@@ -1,0 +1,80 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// FUNDAMENTOS · TOKENS DEL PROYECTO (--rotativa-*). Leen semánticos de SYX; las longitudes
+// salen de ajustes/. Los componentes solo leen estos tokens.
+// ─────────────────────────────────────────────────────────────────────────────
+@use '../ajustes' as *;
+
+:root {
+  // letra
+  --rotativa-familia: var(--semantic-font-family-primary);
+  --rotativa-peso-texto: var(--semantic-font-weight-regular);
+  --rotativa-peso-medio: var(--semantic-font-weight-medium);
+  --rotativa-peso-fuerte: var(--semantic-font-weight-bold);
+  --rotativa-peso-titular: var(--semantic-font-weight-heading);
+  --rotativa-tracking-titular: var(--semantic-letter-spacing-tight);
+  --rotativa-tracking-logo: -0.035em;
+  --rotativa-tracking-versal: 0.08em;
+
+  // escala: pasos fijos y titulares fluidos
+  --rotativa-t-m2: #{paso(-2)};
+  --rotativa-t-m1: #{paso(-1)};
+  --rotativa-t-0: #{paso(0)};
+  --rotativa-t-1: #{paso(1)};
+  --rotativa-t-2: #{paso(2)};
+  --rotativa-t-3: #{paso(3)};
+  --rotativa-t-4: #{paso(4)};
+  --rotativa-t-lectura: #{fluido-pasos(0, 1, $vp-lectura)};  // ≥ 45 car. en móvil
+  --rotativa-t-pieza: #{fluido-pasos(3, 5)};
+  --rotativa-t-bloque: #{fluido-pasos(5, 8)};
+  --rotativa-t-portada: #{fluido-pasos(7, 12)};
+  --rotativa-t-articulo: #{fluido-pasos(8, 13)};
+  --rotativa-t-logo: #{fluido-pasos(8, 15)};
+  --rotativa-ih-texto: #{$ih-texto};
+  --rotativa-ih-lectura: #{$ih-lectura};
+  --rotativa-ih-pieza: #{$ih-pieza};
+  --rotativa-ih-titular: #{$ih-titular};
+
+  // medidas en caracteres reales (Galerada, es, con kerning)
+  --rotativa-medida-lectura: #{$medida-lectura};
+  --rotativa-medida-escaneo: #{$medida-escaneo};
+  --rotativa-medida-entradilla: 26em;
+
+  // cadena de proximidad (horizontal): micro < inner < padding < gutter ≤ margen < sección
+  --rotativa-micro: #{rem($micro)};
+  --rotativa-inner: #{rem($inner)};
+  --rotativa-padding: #{rem($padding)};
+  --rotativa-gutter: var(--layout-gap-1);
+  --rotativa-margen: var(--layout-pad-1);
+
+  // vertical en líneas de la raíz: múltiplos de u/2 (C12)
+  --rotativa-u: #{rem($u)};
+  --rotativa-v-micro: 0.25rlh;
+  --rotativa-v-inner: 0.5rlh;
+  --rotativa-v-padding: 0.75rlh;
+  --rotativa-seccion: #{fluido-par($seccion, ($vp-min, $vp-max))};
+  --rotativa-u-lectura: #{rem($u-lectura)};
+
+  // color por rol
+  --rotativa-papel: var(--semantic-color-bg-primary);
+  --rotativa-papel-2: var(--semantic-color-bg-secondary);
+  --rotativa-papel-3: var(--semantic-color-bg-tertiary);
+  --rotativa-tinta: var(--semantic-color-text-primary);
+  --rotativa-tinta-2: var(--semantic-color-text-secondary);
+  --rotativa-tinta-3: var(--semantic-color-text-tertiary);
+  --rotativa-acento: var(--semantic-color-primary);
+  --rotativa-acento-texto: var(--semantic-color-primary-text);
+  --rotativa-opinion: var(--semantic-color-secondary);
+  --rotativa-filete: var(--semantic-color-border-default);
+  --rotativa-filete-fuerte: var(--semantic-color-border-strong);
+  --rotativa-filete-fino: var(--semantic-border-width-thin);
+  --rotativa-filete-grueso: var(--semantic-border-width-thick);
+
+  // movimiento
+  --rotativa-dur: var(--semantic-duration-fast);
+  --rotativa-curva: var(--semantic-easing-standard);
+
+  // imagen
+  --rotativa-proporcion-foto: 3 / 2;
+  --rotativa-proporcion-retrato: 1;
+  --rotativa-proporcion-apertura: 16 / 9;
+}

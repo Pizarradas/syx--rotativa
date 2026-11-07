@@ -1,0 +1,20 @@
+// COMPONENTE · PILA — columna de piezas; con --filete, filete vertical entre columnas.
+@use 'syx-design-system/scss/abstracts/mixins/mixins' as syx;
+
+@layer syx.app {
+  /* syx-reuse: checked layout-stack (sin filete ni pista de grid) — columna de piezas con filete vertical entre columnas */
+  .rotativa-pila {
+    display: grid;
+    align-content: start;
+    gap: var(--rotativa-v-padding);
+
+    // el filete cae en el centro del gutter: se retrocede medio gutter y se rellena uno
+    &--filete {
+      @include syx.breakpoint(laptop) {
+        border-inline-start: var(--rotativa-filete-fino) solid var(--rotativa-filete);
+        padding-inline-start: var(--rotativa-gutter);
+        margin-inline-start: calc(-1 * var(--rotativa-gutter) / 2);
+      }
+    }
+  }
+}

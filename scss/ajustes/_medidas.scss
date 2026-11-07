@@ -1,0 +1,47 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// AJUSTES · MEDIDAS — los números de partida. No emite CSS.
+// Cada valor sale de un comando de gridcalc (skill de grid, 09-herramientas) sobre
+// el archivo de Galerada v0.5 (sha1 3899c17b86), o de una regla con nombre (L1).
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'sass:math';
+
+// Letra (gridcalc font Galerada[opsz,wght].ttf --lang es)
+$raiz: 16px;                      // tamaño raíz del navegador
+$char-em: 0.4401;                 // avance medio con kerning, español
+$caja-asc: 97.5%;                 // line box typo (USE_TYPO_METRICS activo)
+$caja-desc: 27.5%;
+$respaldo-ajuste: 97.78%;         // gridcalc font --fallback arial
+$respaldo-asc: 99.72%;
+$respaldo-desc: 28.12%;
+
+// Escala tipográfica: medios pasos de tercera mayor, 16 · 1,25^(n/2) (gridcalc scale --ratio 1.118)
+$razon: math.sqrt(1.25);
+
+// Rango de la tipografía fluida (gridcalc clamp --vmin 320 --vmax 1440)
+$vp-min: 320px;
+$vp-max: 1440px;
+$vp-lectura: (375px, 768px);      // el cuerpo de lectura pasa del paso 0 al 1 en este tramo
+
+// Portada · gridcalc compose --use scanning --density default --body 16
+$u: 24px;                         // unidad vertical = interlineado de portada
+$ih-texto: 1.5;
+$medida-escaneo: 28.034em;        // 60 caracteres reales de media
+$vp-cadena: (360px, 1440px);      // rango en que compose calcula gutter y margen
+$gutter: (18px, 24px);
+$margen: (18px, 72px);
+$micro: 6px;                      // cadena de proximidad, razón φ
+$inner: 10px;
+$padding: 14px;
+$seccion: (2.5 * $u, 3.5 * $u);   // 60 → 84: múltiplos de u/2 (C12) y siempre > margen (C11)
+
+// Artículo · gridcalc compose --use reading --density default --body 18
+$ih-lectura: 1.556;
+$medida-lectura: 32.093em;        // 69 previstos; 71,3 medidos en Chromium, máx. 78
+$u-lectura: 28px;
+
+// Titulares: interlineado ≥ lh_min 1,119 (mayúsculas acentuadas en español, medido en la fuente)
+$ih-titular: 1.125;
+$ih-pieza: 1.2;
+
+// Retícula: 1296 px de contenido + 2 × 72 de margen
+$ancho-max: 90rem;

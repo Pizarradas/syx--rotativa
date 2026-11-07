@@ -1,0 +1,90 @@
+// COMPONENTE · ARTÍCULO — cabecera, figura, cuerpo en medida real, claves, cita (ruptura) y lateral.
+
+@layer syx.app {
+  /* syx-reuse: checked atom-title, atom-txt (sin medida ni ritmo de lectura) — artículo con cabecera, figura, cuerpo en medida real y cita de ruptura */
+  .rotativa-articulo {
+    padding-block-start: var(--rotativa-v-padding);
+
+    &__cabecera { display: grid; gap: var(--rotativa-v-padding); padding-block: var(--rotativa-v-padding) var(--rotativa-u); }
+
+    &__titulo {
+      margin: 0;
+      font-size: var(--rotativa-t-articulo);
+      line-height: var(--rotativa-ih-titular);
+      font-weight: var(--rotativa-peso-titular);
+      letter-spacing: var(--rotativa-tracking-titular);
+      text-wrap: balance;
+      max-inline-size: 20em;
+    }
+
+    &__subtitulo { margin: 0; font-size: var(--rotativa-t-3); line-height: 1.4; color: var(--rotativa-tinta-2); max-inline-size: var(--rotativa-medida-entradilla); text-wrap: pretty; }
+
+    &__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--rotativa-inner) var(--rotativa-padding);
+      align-items: center;
+      font-size: var(--rotativa-t-m1);
+      color: var(--rotativa-tinta-2);
+      padding-block: var(--rotativa-v-inner);
+      border-block: var(--rotativa-filete-fino) solid var(--rotativa-filete);
+      b { color: var(--rotativa-tinta); }
+    }
+
+    &__figura { margin: 0; }
+    &__img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: var(--rotativa-proporcion-apertura); object-fit: cover; }
+    &__pie { font-size: var(--rotativa-t-m2); color: var(--rotativa-tinta-2); padding-block-start: var(--rotativa-v-micro); }
+
+    // Cuerpo: la medida es la de gridcalc (32,093 em); el espacio entre párrafos va en lh
+    &__cuerpo {
+      font-size: var(--rotativa-t-lectura);
+      line-height: var(--rotativa-ih-lectura);
+      max-inline-size: var(--rotativa-medida-lectura);
+      padding-block-start: var(--rotativa-u-lectura);
+      hanging-punctuation: first;
+
+      > p { margin: 0 0 0.75lh; text-wrap: pretty; hyphens: auto; }
+      > p:first-of-type::first-letter { font-weight: var(--rotativa-peso-titular); color: var(--rotativa-acento-texto); }
+    }
+
+    &__ladillo { margin: 1.5lh 0 0.5lh; font-size: var(--rotativa-t-3); line-height: 1.25; font-weight: var(--rotativa-peso-titular); letter-spacing: var(--rotativa-tracking-titular); }
+
+    // Ruptura declarada: la cita sale de la medida y se ancla al borde izquierdo de la columna de texto.
+    // Anula el blockquote base de SYX (fondo, filete lateral, cursiva) sobre una clase propia.
+    &__cita {
+      margin: 1lh 0;
+      padding-inline: 0;
+      padding-block-end: 0;
+      background: none;
+      border-inline-start: 0;
+      font-style: normal;
+      quotes: none;
+      padding-block-start: var(--rotativa-v-inner);
+      border-block-start: var(--rotativa-filete-grueso) solid var(--rotativa-acento);
+      font-size: var(--rotativa-t-4);
+      line-height: 1.25;
+      font-weight: var(--rotativa-peso-fuerte);
+      letter-spacing: var(--rotativa-tracking-titular);
+      max-inline-size: 22em;
+
+      p { margin: 0; }
+      p, footer { font-style: normal; }
+      footer { margin-block-start: var(--rotativa-v-inner); font-size: var(--rotativa-t-m1); font-weight: var(--rotativa-peso-texto); color: var(--rotativa-tinta-2); letter-spacing: 0; }
+    }
+
+    &__claves {
+      display: grid;
+      gap: var(--rotativa-v-inner);
+      padding: var(--rotativa-v-padding) var(--rotativa-padding);
+      background: var(--rotativa-papel-2);
+      margin-block: 0 var(--rotativa-u);
+      h2 { margin: 0; font-size: var(--rotativa-t-m1); letter-spacing: var(--rotativa-tracking-versal); text-transform: uppercase; }
+      ul { margin: 0; padding-inline-start: 1.1em; display: grid; gap: var(--rotativa-v-micro); }
+    }
+
+    &__lateral { display: grid; align-content: start; gap: var(--rotativa-v-padding); }
+
+    // las píldoras de SYX con la esquina de la marca: se escribe su token en el contenedor propio
+    &__etiquetas { --component-pill-border-radius: 0; display: flex; flex-wrap: wrap; gap: var(--rotativa-inner); padding-block: var(--rotativa-u); }
+  }
+}

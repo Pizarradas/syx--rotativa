@@ -1,0 +1,46 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// AJUSTES · FUNCIONES — la matemática de la marca, en Sass. No emite CSS.
+// Reproducen las fórmulas de gridcalc para que cada valor se recalcule solo si
+// cambia un dato de _medidas.scss.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'sass:list';
+@use 'sass:math';
+@use 'medidas' as m;
+
+// Redondeo a 4 decimales: lo que gridcalc imprime
+@function _r($n) {
+  @return math.div(math.round($n * 10000), 10000);
+}
+
+// px → rem sobre la raíz del navegador
+@function rem($px) {
+  @return _r(math.div($px, m.$raiz)) * 1rem;
+}
+
+// Paso n de la escala, en px: 16 · 1,25^(n/2)
+@function paso-px($n) {
+  @return m.$raiz * math.pow(m.$razon, $n);
+}
+
+// Paso n de la escala, en rem
+@function paso($n) {
+  @return rem(paso-px($n));
+}
+
+// Valor fluido entre dos anchos (gridcalc clamp): recta que pasa por (vmin, min) y (vmax, max),
+// recortada a [min, max]. clamp(min, b + p·100vw, max), con p = Δvalor / Δancho.
+@function fluido($min, $max, $vmin: m.$vp-min, $vmax: m.$vp-max) {
+  $p: math.div($max - $min, $vmax - $vmin);
+  $b: $min - $p * $vmin;
+  @return clamp(#{rem($min)}, #{rem($b)} + #{_r($p * 100)}vw, #{rem($max)});
+}
+
+// Valor fluido entre dos pasos de la escala; el tramo de ancho, opcional, como lista (vmin, vmax)
+@function fluido-pasos($a, $b, $tramo: (m.$vp-min, m.$vp-max)) {
+  @return fluido(paso-px($a), paso-px($b), list.nth($tramo, 1), list.nth($tramo, 2));
+}
+
+// Igual que fluido(), con el rango pasado como lista (min, max) y el tramo de ancho como lista
+@function fluido-par($par, $tramo) {
+  @return fluido(list.nth($par, 1), list.nth($par, 2), list.nth($tramo, 1), list.nth($tramo, 2));
+}

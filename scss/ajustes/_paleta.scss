@@ -1,0 +1,122 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// AJUSTES · PALETA — tintas OKLCH y su reparto en roles semánticos de SYX. No emite CSS.
+// Los colores literales solo viven aquí y solo salen como valor de un token de SYX
+// que ya existe (CONSUMING §6). Contrastes en herramientas/contraste.py.
+// Se guardan como texto para que Sass no reescriba oklch().
+// ─────────────────────────────────────────────────────────────────────────────
+
+$tintas: (
+  'papel':            'oklch(0.975 0.010 85)',   // fondo · tinta sobre papel 16,9:1
+  'papel-2':          'oklch(0.945 0.014 85)',
+  'papel-3':          'oklch(0.905 0.016 80)',
+  'filete':           'oklch(0.84 0.016 80)',
+  'tinta':            'oklch(0.20 0.012 60)',
+  'tinta-2':          'oklch(0.42 0.012 60)',    // 7,9:1
+  'tinta-3':          'oklch(0.52 0.012 60)',    // 5,1:1, solo sobre papel
+  'bermellon':        'oklch(0.545 0.195 33)',   // 5,1:1 · ≤ 10 % de la superficie
+  'bermellon-osc':    'oklch(0.46 0.17 33)',     // 7,2:1
+  'seleccion':        'oklch(0.88 0.06 40)',
+  'pizarra':          'oklch(0.40 0.06 245)',    // 8,5:1
+  'pizarra-osc':      'oklch(0.33 0.06 245)',
+  // noche
+  'noche':            'oklch(0.175 0.010 60)',
+  'noche-2':          'oklch(0.215 0.012 60)',
+  'noche-3':          'oklch(0.26 0.012 60)',
+  'noche-filete':     'oklch(0.33 0.012 60)',
+  'luz':              'oklch(0.93 0.010 85)',    // 15,5:1 sobre noche
+  'luz-2':            'oklch(0.76 0.012 80)',    // 8,8:1
+  'luz-3':            'oklch(0.67 0.012 80)',    // 6,3:1
+  'bermellon-claro':  'oklch(0.72 0.15 38)',     // 7,2:1
+  'bermellon-luz':    'oklch(0.78 0.12 40)',
+  'seleccion-noche':  'oklch(0.40 0.09 38)',
+  'pizarra-clara':    'oklch(0.74 0.07 245)',    // 8,3:1
+  'pizarra-luz':      'oklch(0.80 0.06 245)',
+);
+
+// rol (token de SYX sin «--») → tinta. Un solo mapa por modo: el CSS claro y los dos
+// selectores del oscuro salen del mismo dato, sin repetir valores.
+$claro: (
+  'semantic-color-bg-primary': 'papel',
+  'semantic-color-bg-secondary': 'papel-2',
+  'semantic-color-bg-tertiary': 'papel-3',
+  'semantic-color-bg-inverse': 'tinta',
+  'semantic-color-bg-emphasis': 'tinta',
+  'semantic-color-on-emphasis': 'papel',
+  'semantic-color-text-primary': 'tinta',
+  'semantic-color-text-secondary': 'tinta-2',
+  'semantic-color-text-tertiary': 'tinta-3',
+  'semantic-color-text-inverse': 'papel',
+  'semantic-color-text-on-primary': 'papel',
+  'semantic-color-border-subtle': 'papel-3',
+  'semantic-color-border-default': 'filete',
+  'semantic-color-border-strong': 'tinta',
+  'semantic-color-border-control': 'tinta-3',
+  'semantic-color-border-focus': 'bermellon',
+  'semantic-color-primary': 'bermellon',
+  'semantic-color-primary-strong': 'bermellon-osc',
+  'semantic-color-primary-text': 'bermellon-osc',
+  'semantic-color-on-primary': 'papel',
+  'semantic-color-on-primary-strong': 'papel',
+  'semantic-color-state-hover-primary': 'bermellon-osc',
+  'semantic-color-on-state-hover-primary': 'papel',
+  'semantic-color-secondary': 'pizarra',
+  'semantic-color-secondary-strong': 'pizarra-osc',
+  'semantic-color-secondary-text': 'pizarra',
+  'semantic-color-on-secondary': 'papel',
+  'semantic-color-tertiary': 'tinta',               // botón terciario = tinta («Entrar»)
+  'semantic-color-tertiary-text': 'tinta',
+  'semantic-color-on-tertiary': 'papel',
+  'semantic-color-state-hover-tertiary': 'tinta',
+  'semantic-color-on-state-hover-tertiary': 'papel',
+  'semantic-color-link-default': 'tinta',
+  'semantic-color-link-hover': 'bermellon-osc',
+  'semantic-color-link-active': 'bermellon',
+  'semantic-color-link-visited': 'tinta-2',
+  'semantic-color-state-focus': 'bermellon',
+  'semantic-focus-ring-color': 'bermellon',
+  'semantic-color-selection-bg': 'seleccion',
+  'semantic-color-selection-text': 'tinta',
+);
+
+$oscuro: (
+  'semantic-color-bg-primary': 'noche',
+  'semantic-color-bg-secondary': 'noche-2',
+  'semantic-color-bg-tertiary': 'noche-3',
+  'semantic-color-bg-inverse': 'luz',
+  'semantic-color-bg-emphasis': 'luz',
+  'semantic-color-on-emphasis': 'noche',
+  'semantic-color-text-primary': 'luz',
+  'semantic-color-text-secondary': 'luz-2',
+  'semantic-color-text-tertiary': 'luz-3',
+  'semantic-color-text-inverse': 'noche',
+  'semantic-color-text-on-primary': 'noche',
+  'semantic-color-border-subtle': 'noche-3',
+  'semantic-color-border-default': 'noche-filete',
+  'semantic-color-border-strong': 'luz',
+  'semantic-color-border-control': 'luz-3',
+  'semantic-color-border-focus': 'bermellon-claro',
+  'semantic-color-primary': 'bermellon-claro',
+  'semantic-color-primary-strong': 'bermellon-luz',
+  'semantic-color-primary-text': 'bermellon-claro',
+  'semantic-color-on-primary': 'noche',
+  'semantic-color-on-primary-strong': 'noche',
+  'semantic-color-state-hover-primary': 'bermellon-luz',
+  'semantic-color-on-state-hover-primary': 'noche',
+  'semantic-color-secondary': 'pizarra-clara',
+  'semantic-color-secondary-strong': 'pizarra-luz',
+  'semantic-color-secondary-text': 'pizarra-clara',
+  'semantic-color-on-secondary': 'noche',
+  'semantic-color-tertiary': 'luz',
+  'semantic-color-tertiary-text': 'luz',
+  'semantic-color-on-tertiary': 'noche',
+  'semantic-color-state-hover-tertiary': 'luz',
+  'semantic-color-on-state-hover-tertiary': 'noche',
+  'semantic-color-link-default': 'luz',
+  'semantic-color-link-hover': 'bermellon-claro',
+  'semantic-color-link-active': 'bermellon-luz',
+  'semantic-color-link-visited': 'luz-2',
+  'semantic-color-state-focus': 'bermellon-claro',
+  'semantic-focus-ring-color': 'bermellon-claro',
+  'semantic-color-selection-bg': 'seleccion-noche',
+  'semantic-color-selection-text': 'luz',
+);

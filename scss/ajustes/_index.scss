@@ -1,0 +1,5 @@
+// Punto único de entrada de los ajustes: @use '../ajustes' as *;
+@forward 'medidas';
+@forward 'funciones';
+@forward 'paleta';
+@forward 'mixins';

@@ -1,0 +1,81 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// FUNDAMENTOS · IDENTIDAD — los siete ejes de la marca sobre tokens de SYX que ya existen.
+// Fuera de capa, en :root (CONSUMING §6): lo no capado gana a los tokens de SYX.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'sass:string';
+@use '../ajustes' as *;
+
+$familia: '"Galerada", "Galerada Fallback", system-ui, sans-serif';
+
+:root {
+  // 1 · Color (claro)
+  @include roles($claro);
+
+  // 2 · Tipografía: una familia, escala 16 · 1,25^(n/2)
+  --semantic-font-family-primary: #{string.unquote($familia)};
+  --semantic-font-family-primary-bold: #{string.unquote($familia)};
+  --semantic-font-family-heading: #{string.unquote($familia)};
+  --semantic-font-family-heading-md: #{string.unquote($familia)};
+  --semantic-font-weight-regular: 400;
+  --semantic-font-weight-medium: 500;
+  --semantic-font-weight-bold: 700;
+  --semantic-font-weight-primary-bold: 700;
+  --semantic-font-weight-heading: 800;
+  --semantic-font-weight-heading-md: 700;
+  --semantic-font-weight-black: 800;
+  --semantic-font-size-caption: #{paso(-2)};
+  --semantic-font-size-body-small: #{paso(-1)};
+  --semantic-font-size-body-sm: #{paso(-1)};
+  --semantic-font-size-body: #{paso(0)};
+  --semantic-font-size-body-large: #{paso(1)};
+  --semantic-font-size-h6: #{paso(1)};
+  --semantic-font-size-h5: #{paso(2)};
+  --semantic-font-size-h4: #{paso(4)};
+  --semantic-font-size-h3: #{paso(6)};
+  --semantic-font-size-h2: #{paso(8)};
+  --semantic-font-size-h1: #{paso(10)};
+  --semantic-line-height-body: #{$ih-texto};
+  --semantic-line-height-heading: #{$ih-titular};
+  --semantic-letter-spacing-tight: -0.02em;
+
+  // El tema base fija la letra del reset con primitivos: se reconduce a los semánticos
+  --reset-html-font: normal normal 400 100%/#{$ih-texto} var(--semantic-font-family-primary);
+  --reset-h-font-family: var(--semantic-font-family-heading);
+  --reset-body-font-size: #{paso(0)};
+  --reset-body-line-height: #{$ih-texto};
+  --reset-h1-letter-spacing: var(--semantic-letter-spacing-tight);
+
+  // 4 · Forma: esquina recta, filetes de 1 y 3 px
+  --semantic-border-radius-sm: 0;
+  --semantic-border-radius-default: 0;
+  --semantic-border-radius-lg: 0;
+  --semantic-border-radius-xl: 0;
+  --semantic-border-radius-2xl: 0;
+  --theme-radius: 0;
+  --semantic-border-width-thin: 1px;
+  --semantic-border-width-default: 1px;
+  --semantic-border-width-thick: 3px;
+
+  // 5 · Elevación: ninguna; la profundidad la dan los filetes y el papel 2
+  @each $nivel in (xs, sm, md, lg, xl, card) {
+    --semantic-shadow-#{$nivel}: none;
+  }
+
+  // 6 · Movimiento: corto y sin rebote
+  --semantic-duration-instant: 60ms;
+  --semantic-duration-fast: 120ms;
+  --semantic-duration-base: 200ms;
+  --semantic-duration-slow: 320ms;
+  --semantic-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --semantic-easing-out: cubic-bezier(0, 0, 0, 1);
+
+  // 7 · Estado: anillo bermellón de 2 px separado 2 px
+  --semantic-focus-ring-width: 2px;
+  --semantic-focus-ring-offset: 2px;
+  --theme-focus-ring-width: 2px;
+}
+
+// 1 · Color (oscuro): mismo mapa de roles, otras tintas
+@include raiz-oscura {
+  @include roles($oscuro);
+}

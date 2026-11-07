@@ -1,0 +1,19 @@
+// COMPONENTE · MARCA — símbolo (disco + banda a 14°) y palabra en Galerada 800.
+// Construcción: el disco mide 0,62 em de la palabra y se separa 0,22 em.
+
+@layer syx.app {
+  /* syx-reuse: checked org-site-header__brand (texto suelto) — logotipo: símbolo + palabra en Galerada 800 */
+  .rotativa-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22em;
+    font-size: var(--rotativa-t-logo);
+    font-weight: var(--rotativa-peso-titular);
+    letter-spacing: var(--rotativa-tracking-logo);
+    line-height: 1;
+    color: var(--rotativa-tinta);
+
+    &__simbolo { inline-size: 0.62em; block-size: 0.62em; flex: none; }
+    &--compacta { font-size: var(--rotativa-t-4); }
+  }
+}

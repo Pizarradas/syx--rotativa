@@ -1,0 +1,90 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// GUÍA · LIBRO DE IDENTIDAD — piezas que solo usa identidad.html. Se compila aparte del
+// periódico (rotativa-guia.css) para que el diario no cargue lo que no usa.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'syx-design-system/scss/abstracts/mixins/mixins' as syx;
+
+@layer syx.app {
+  /* syx-reuse: checked atom-table (sirve para valores; se usa), mol-card — secciones, lienzos y figuras del libro */
+  .rotativa-guia {
+    &__seccion { padding-block-start: var(--rotativa-seccion); }
+    &__numero { font-size: var(--rotativa-t-m2); letter-spacing: var(--rotativa-tracking-versal); text-transform: uppercase; color: var(--rotativa-acento-texto); margin: 0; }
+    &__texto { max-inline-size: var(--rotativa-medida-escaneo); color: var(--rotativa-tinta-2); margin: 0; }
+    &__lienzo {
+      display: grid;
+      place-items: center;
+      padding: var(--rotativa-seccion) var(--rotativa-padding);
+      background: var(--rotativa-papel-2);
+      border-block-start: var(--rotativa-filete-fino) solid var(--rotativa-filete);
+
+      &--inverso {
+        background: var(--semantic-color-bg-inverse);
+        color: var(--semantic-color-text-inverse);
+        :where(p) { color: inherit; }
+        .rotativa-marca { color: var(--semantic-color-text-inverse); }
+      }
+    }
+    &__img { display: block; inline-size: 100%; block-size: auto; background: var(--rotativa-papel); }
+  }
+
+  /* syx-reuse: checked mol-card (caja con relleno) — muestra de color del libro de identidad */
+  .rotativa-muestra {
+    display: grid;
+    align-content: start;
+    gap: var(--rotativa-micro);
+    font-size: var(--rotativa-t-m2);
+    color: var(--rotativa-tinta-2);
+    b { color: var(--rotativa-tinta); font-size: var(--rotativa-t-m1); }
+    &__chip { block-size: 6rem; border: var(--rotativa-filete-fino) solid var(--rotativa-filete); background: var(--rotativa-color); }
+  }
+
+  /* syx-reuse: checked atom-title (seis tamaños fijos) — escala tipográfica con valores de la marca */
+  .rotativa-escala {
+    display: grid;
+    gap: var(--rotativa-v-inner);
+    &__paso { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--rotativa-padding); align-items: baseline; border-block-start: var(--rotativa-filete-fino) solid var(--rotativa-filete); padding-block-start: var(--rotativa-v-inner); }
+    &__valor { font-size: var(--rotativa-t-m2); color: var(--rotativa-tinta-2); font-variant-numeric: tabular-nums; }
+    &__muestra { font-size: min(var(--rotativa-tam), 9vw); line-height: 1.125; font-weight: var(--rotativa-peso); letter-spacing: var(--rotativa-tracking-titular); overflow-wrap: anywhere; }
+  }
+
+  /* syx-reuse: checked atom-txt — fila de pesos de Galerada a cuerpo de bloque */
+  .rotativa-pesos { display: flex; flex-wrap: wrap; gap: var(--rotativa-padding) var(--rotativa-seccion); font-size: var(--rotativa-t-bloque); }
+
+  /* syx-reuse: checked mol-card, mol-feature-card (caja, icono, CTA) — ficha de norma con filete, sin caja */
+  .rotativa-ficha {
+    display: grid;
+    align-content: start;
+    gap: var(--rotativa-v-inner);
+    padding-block-start: var(--rotativa-v-padding);
+    border-block-start: var(--rotativa-filete-fino) solid var(--rotativa-filete);
+    &__titulo { margin: 0; font-size: var(--rotativa-t-2); font-weight: var(--rotativa-peso-titular); }
+    p, ul { margin: 0; color: var(--rotativa-tinta-2); }
+    ul { padding-inline-start: 1.1em; display: grid; align-content: start; gap: var(--rotativa-v-micro); }
+  }
+
+  /* syx-reuse: checked atom-skeleton (animación de carga) — demostración de la curva y duración de marca */
+  .rotativa-demo-mov {
+    inline-size: 3rem;
+    block-size: 3rem;
+    background: var(--rotativa-acento);
+    @include syx.transition(transform var(--semantic-duration-base) var(--rotativa-curva));   // con salida de movimiento reducido
+    .rotativa-ficha:hover & { transform: translateX(6rem); }
+  }
+
+  /* syx-reuse: checked mol-card (sin proporción fija) — tarjeta para redes a 1200 × 630 */
+  .rotativa-tarjeta-social {
+    aspect-ratio: 1200 / 630;
+    display: grid;
+    align-content: space-between;
+    padding: var(--rotativa-v-padding) var(--rotativa-padding);
+    background: var(--semantic-color-bg-inverse);
+    color: var(--semantic-color-text-inverse);
+    inline-size: 100%;
+    :where(p) { color: inherit; }
+    &__titulo { margin: 0; font-size: var(--rotativa-t-bloque); font-weight: var(--rotativa-peso-titular); line-height: var(--rotativa-ih-titular); letter-spacing: var(--rotativa-tracking-titular); }
+    .rotativa-marca { color: inherit; font-size: var(--rotativa-t-3); }
+  }
+
+  /* syx-reuse: checked layout-cluster (gap de inline, sin alinear a la base) — fila de favicons alineados por abajo */
+  .rotativa-favicons { display: flex; flex-wrap: wrap; align-items: end; gap: var(--rotativa-v-padding) var(--rotativa-gutter); }
+}

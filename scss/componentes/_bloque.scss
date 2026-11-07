@@ -1,0 +1,34 @@
+// COMPONENTE · BLOQUE — cabecera de sección de portada con filete grueso.
+
+@layer syx.app {
+  /* syx-reuse: checked atom-title (solo tamaño) — cabecera de bloque con filete grueso y enlace a la sección */
+  .rotativa-bloque {
+    padding-block-start: var(--rotativa-seccion);
+
+    &__cabecera {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--rotativa-padding);
+      border-block-start: var(--rotativa-filete-grueso) solid var(--rotativa-filete-fuerte);
+      padding-block: var(--rotativa-v-inner) var(--rotativa-v-padding);
+    }
+
+    &__titulo {
+      margin: 0;
+      font-size: var(--rotativa-t-bloque);
+      line-height: var(--rotativa-ih-titular);
+      font-weight: var(--rotativa-peso-titular);
+      letter-spacing: var(--rotativa-tracking-titular);
+    }
+
+    &__mas {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 1.5rem;                         // objetivo de 24 px (C7)
+      font-size: var(--rotativa-t-m1);
+      font-weight: var(--rotativa-peso-fuerte);
+      color: var(--rotativa-acento-texto);
+    }
+  }
+}
