@@ -1,0 +1,11 @@
+Rotativa · avisos de licencia
+=============================
+
+El código de este repositorio se distribuye bajo la licencia MIT (ver LICENSE).
+
+La licencia MIT NO se aplica a la fuente tipográfica incluida en fonts/:
+
+- Galerada (fonts/galerada.woff2) es una letra propia de José Luis Pizarro. Todos los derechos
+  reservados. No se permite su reutilización fuera de este proyecto sin permiso.
+
+SYX (syx-design-system) se instala como dependencia y se rige por su propia licencia.
