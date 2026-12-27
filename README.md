@@ -80,3 +80,7 @@ python3 herramientas/verificar_reticula.py    # medida real, continuidad, objeti
 ```
 
 Contenido de muestra: noticias, firmas e imágenes ficticias.
+
+## Licencia
+
+El código es [MIT](LICENSE). La fuente **Galerada** no: es una letra propia de José Luis Pizarro con todos los derechos reservados (ver [`NOTICE`](NOTICE)).
